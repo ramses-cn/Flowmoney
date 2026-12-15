@@ -22,6 +22,16 @@ interface HeaderHomeProps {
   };
 }
 
+const LENSES: Array<{
+  id: LensType;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'personal', label: 'Personal', icon: User },
+  { id: 'couple', label: 'Pareja', icon: Heart },
+  { id: 'group', label: 'Grupos', icon: Users },
+];
+
 export function HeaderHome({
   currentLens,
   onSelectLens,
@@ -37,15 +47,27 @@ export function HeaderHome({
   const [showAlertMenu, setShowAlertMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <header
+      className="sticky top-0 z-30 backdrop-blur-xl border-b transition-colors"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--fm-surface) 82%, transparent)',
+        borderColor: 'var(--fm-border)',
+      }}
+    >
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         {/* Logo & Estado Realtime */}
         <div className="flex items-center space-x-2">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-black text-base flex items-center justify-center shadow-sm">
+            <div
+              className="w-8 h-8 rounded-xl text-white font-black text-base flex items-center justify-center"
+              style={{ backgroundColor: 'var(--fm-primary)', boxShadow: 'var(--fm-shadow-sm)' }}
+            >
               F
             </div>
-            <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white hidden sm:inline">
+            <span
+              className="font-bold text-base tracking-tight hidden sm:inline"
+              style={{ color: 'var(--fm-text)' }}
+            >
               FlowMoney
             </span>
           </div>
@@ -60,45 +82,35 @@ export function HeaderHome({
         </div>
 
         {/* Selector de Lente: Personal / Pareja / Grupos */}
-        <div className="flex items-center p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60">
-          <button
-            type="button"
-            onClick={() => onSelectLens('personal')}
-            className={`flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              currentLens === 'personal'
-                ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <User className="w-3.5 h-3.5" />
-            <span>Personal</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectLens('couple')}
-            className={`flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              currentLens === 'couple'
-                ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <Heart className="w-3.5 h-3.5" />
-            <span>Pareja</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectLens('group')}
-            className={`flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              currentLens === 'group'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <Users className="w-3.5 h-3.5" />
-            <span>Grupos</span>
-          </button>
+        <div
+          className="flex items-center p-1 rounded-2xl border"
+          style={{
+            backgroundColor: 'var(--fm-primary-soft)',
+            borderColor: 'var(--fm-border)',
+          }}
+        >
+          {LENSES.map(({ id, label, icon: Icon }) => {
+            const isActive = currentLens === id;
+            return (
+              <button
+                key={id}
+                id={`header-lens-${id}`}
+                type="button"
+                onClick={() => onSelectLens(id)}
+                aria-pressed={isActive}
+                className="flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                style={{
+                  backgroundColor: isActive ? 'var(--fm-surface)' : 'transparent',
+                  color: isActive ? 'var(--fm-primary)' : 'var(--fm-text-muted)',
+                  boxShadow: isActive ? 'var(--fm-shadow-sm)' : 'none',
+                  transitionDuration: 'var(--fm-transition)',
+                }}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Acciones del Header: Herramientas, Widgets, Notificaciones */}
@@ -106,7 +118,9 @@ export function HeaderHome({
           <button
             type="button"
             onClick={onOpenTools}
-            className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Herramientas y calculadora"
+            className="p-2 rounded-xl transition-colors hover:bg-[var(--fm-primary-soft)] hover:text-[var(--fm-text)]"
+            style={{ color: 'var(--fm-text-muted)' }}
             title="Herramientas y calculadora"
           >
             <Wrench className="w-4 h-4" />
@@ -115,7 +129,9 @@ export function HeaderHome({
           <button
             type="button"
             onClick={onOpenConfigureWidgets}
-            className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Configurar widgets"
+            className="p-2 rounded-xl transition-colors hover:bg-[var(--fm-primary-soft)] hover:text-[var(--fm-text)]"
+            style={{ color: 'var(--fm-text-muted)' }}
             title="Configurar widgets"
           >
             <Sliders className="w-4 h-4" />
@@ -126,37 +142,54 @@ export function HeaderHome({
             <button
               type="button"
               onClick={() => setShowAlertMenu(!showAlertMenu)}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative"
+              aria-label="Notificaciones"
+              aria-expanded={showAlertMenu}
+              className="p-2 rounded-xl transition-colors hover:bg-[var(--fm-primary-soft)] hover:text-[var(--fm-text)] relative"
+              style={{ color: 'var(--fm-text-muted)' }}
               title="Notificaciones"
             >
               <Bell className="w-4 h-4" />
               {unreadAlertsCount > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
+                <span
+                  className="absolute top-1 right-1 w-4 h-4 rounded-full text-white text-[9px] font-bold flex items-center justify-center"
+                  style={{ backgroundColor: 'var(--fm-danger)' }}
+                >
                   {unreadAlertsCount}
                 </span>
               )}
             </button>
 
             {showAlertMenu && (
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 py-2 z-50 animate-fadeIn">
-                <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">
+              <div
+                className="absolute right-0 mt-2 w-80 rounded-2xl border py-2 z-50 animate-fadeIn"
+                style={{
+                  backgroundColor: 'var(--fm-surface)',
+                  borderColor: 'var(--fm-border)',
+                  boxShadow: 'var(--fm-shadow-md)',
+                }}
+              >
+                <div
+                  className="px-4 py-2 border-b flex items-center justify-between"
+                  style={{ borderColor: 'var(--fm-border)' }}
+                >
+                  <span className="text-xs font-bold" style={{ color: 'var(--fm-text)' }}>
                     Notificaciones y Alertas
                   </span>
                   {unreadAlertsCount > 0 && (
                     <button
                       onClick={onMarkAllAsRead}
-                      className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline flex items-center space-x-1"
+                      className="text-[11px] hover:underline flex items-center space-x-1"
+                      style={{ color: 'var(--fm-primary)' }}
                     >
                       <CheckCheck className="w-3 h-3" />
-                      <span>Leídas</span>
+                      <span>Leidas</span>
                     </button>
                   )}
                 </div>
 
-                <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
+                <div className="max-h-64 overflow-y-auto">
                   {alerts.length === 0 ? (
-                    <div className="py-6 text-center text-xs text-slate-400">
+                    <div className="py-6 text-center text-xs" style={{ color: 'var(--fm-text-muted)' }}>
                       Sin alertas pendientes
                     </div>
                   ) : (
@@ -167,12 +200,13 @@ export function HeaderHome({
                           onAlertClick(a);
                           setShowAlertMenu(false);
                         }}
-                        className={`p-3 text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors ${
+                        className={`p-3 text-xs cursor-pointer border-t first:border-t-0 transition-colors hover:bg-[var(--fm-primary-soft)] ${
                           readAlertIds.has(a.id) ? 'opacity-60' : 'font-medium'
                         }`}
+                        style={{ borderColor: 'var(--fm-border)' }}
                       >
-                        <div className="font-semibold text-slate-900 dark:text-white">{a.title}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{a.message}</div>
+                        <div className="font-semibold" style={{ color: 'var(--fm-text)' }}>{a.title}</div>
+                        <div className="text-[11px] mt-0.5" style={{ color: 'var(--fm-text-muted)' }}>{a.message}</div>
                       </div>
                     ))
                   )}
