@@ -358,31 +358,31 @@ export const HomeView: React.FC<HomeViewProps> = ({ onOpenAddModal, onNavigateTo
           }}
         />
 
-        {/* Notificación Toast Flotante — iOS style */}
+        {/* Notificación Toast Flotante — Esmeralda fresca */}
         {toastMessage && (
           <div
             className="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-[14px] flex items-center space-x-2 text-[13px] font-semibold animate-fade-in"
             style={{
-              background: 'var(--ios-bg-elevated)',
-              color: 'var(--ios-label)',
-              boxShadow: 'var(--shadow-lg)',
-              border: '0.5px solid var(--ios-separator)',
+              background: 'var(--fm-surface)',
+              color: 'var(--fm-text)',
+              boxShadow: 'var(--fm-shadow-md)',
+              border: '1px solid var(--fm-border)',
             }}
           >
-            <Check className="w-4 h-4" style={{ color: 'var(--ios-green)' }} />
+            <Check className="w-4 h-4" style={{ color: 'var(--fm-success)' }} />
             <span>{toastMessage}</span>
           </div>
         )}
 
-        {/* Banner visible de sesión expirada — iOS alert style */}
+        {/* Banner visible de sesión expirada — Esmeralda fresca */}
         {sessionExpiredMessage && (
           <div
             id="session-expired-banner"
             className="mt-3 p-3.5 rounded-[14px] flex items-center justify-between space-x-2 text-[13px] font-semibold animate-fade-in"
             style={{
-              background: 'var(--ios-red)',
+              background: 'var(--fm-danger)',
               color: '#FFFFFF',
-              boxShadow: '0 4px 12px rgba(255, 59, 48, 0.18)',
+              boxShadow: '0 4px 12px rgba(185, 28, 28, 0.22)',
             }}
           >
             <div className="flex items-center space-x-2">
@@ -463,8 +463,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onOpenAddModal, onNavigateTo
         <div className="fixed bottom-20 right-6 z-40">
           <button
             onClick={handleOpenAddExpense}
-            className="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white shadow-xl shadow-indigo-500/30 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-900"
+            className="w-14 h-14 rounded-full text-white flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 focus:outline-none"
+            style={{
+              background: 'linear-gradient(135deg, var(--fm-primary) 0%, var(--fm-accent) 100%)',
+              boxShadow: '0 10px 24px rgba(4, 120, 87, 0.32)',
+            }}
             title="Añadir nuevo gasto"
+            aria-label="Añadir nuevo gasto"
             id="fab-add-expense-btn"
           >
             <Plus className="w-7 h-7 stroke-[2.5]" />
