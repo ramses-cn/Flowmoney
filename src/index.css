@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Base iOS existente (se conserva) */
   --ios-bg-primary: #f2f2f7;
   --ios-bg-secondary: #ffffff;
   --ios-bg-tertiary: #e5e5ea;
@@ -11,6 +12,38 @@
   --ios-green: #34c759;
   --ios-red: #ff3b30;
   --ios-card-border: rgba(0, 0, 0, 0.05);
+
+  /* Esmeralda fresca */
+  --fm-primary: #047857;
+  --fm-primary-deep: #065F46;
+  --fm-accent: #0EA5A4;
+  --fm-bg: #F5FAF8;
+  --fm-surface: #FFFFFF;
+  --fm-text: #172B27;
+  --fm-text-muted: #5B6F6A;
+  --fm-border: rgba(23, 43, 39, 0.10);
+
+  /* Estados */
+  --fm-success: #047857;
+  --fm-warning: #B45309;
+  --fm-danger: #B91C1C;
+  --fm-info: #065F46;
+
+  /* Superficies derivadas */
+  --fm-primary-soft: rgba(4, 120, 87, 0.08);
+  --fm-primary-soft-hover: rgba(4, 120, 87, 0.14);
+  --fm-accent-soft: rgba(14, 165, 164, 0.12);
+
+  /* Elevacion y forma */
+  --fm-radius-sm: 10px;
+  --fm-radius-md: 14px;
+  --fm-radius-lg: 20px;
+  --fm-shadow-sm: 0 1px 2px rgba(23, 43, 39, 0.06);
+  --fm-shadow-md: 0 4px 16px rgba(23, 43, 39, 0.08);
+  --fm-focus-ring: 0 0 0 3px rgba(4, 120, 87, 0.35);
+
+  /* Movimiento */
+  --fm-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dark {
@@ -24,15 +57,57 @@
   --ios-green: #30d158;
   --ios-red: #ff453a;
   --ios-card-border: rgba(255, 255, 255, 0.08);
+
+  /* Esmeralda fresca - modo oscuro */
+  --fm-primary: #34D399;
+  --fm-primary-deep: #6EE7B7;
+  --fm-accent: #2DD4BF;
+  --fm-bg: #0B1512;
+  --fm-surface: #12211D;
+  --fm-text: #E8F1EE;
+  --fm-text-muted: #9DB3AD;
+  --fm-border: rgba(232, 241, 238, 0.12);
+
+  --fm-success: #34D399;
+  --fm-warning: #FBBF24;
+  --fm-danger: #F87171;
+  --fm-info: #2DD4BF;
+
+  --fm-primary-soft: rgba(52, 211, 153, 0.14);
+  --fm-primary-soft-hover: rgba(52, 211, 153, 0.22);
+  --fm-accent-soft: rgba(45, 212, 191, 0.16);
+
+  --fm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --fm-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --fm-focus-ring: 0 0 0 3px rgba(52, 211, 153, 0.45);
 }
 
 body {
   margin: 0;
-  background-color: var(--ios-bg-primary);
-  color: var(--ios-label);
+  background-color: var(--fm-bg);
+  color: var(--fm-text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Foco visible y consistente en toda la app */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--fm-focus-ring);
+  border-radius: var(--fm-radius-sm);
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom scrollbar */
